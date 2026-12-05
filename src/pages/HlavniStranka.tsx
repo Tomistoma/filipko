@@ -49,6 +49,7 @@ export default function HlavniStranka() {
           </p>
           <Link
             to="/o-nas"
+            className="m-center-self"
             style={{
               display: 'inline-block',
               padding: '0.875rem 2.5rem',
@@ -132,7 +133,7 @@ export default function HlavniStranka() {
           </h2>
           <Link
             to="/kontakt"
-            className="m-cta-btn"
+            className="m-btn"
             style={{
               display: 'block',
               // width 0 + minWidth 100%: the button never widens the box, only fills it

@@ -74,7 +74,7 @@ export default function Kontakt() {
             The box starts 8rem below the navbar (73px); shrinking it by another 8rem
             puts its middle exactly halfway between the navbar and the bottom of the screen. */}
         <div
-          className="m-auto-h"
+          className="m-auto-h m-center-flex"
           style={{
             alignSelf: 'start',
             height: 'calc(100vh - 73px - 16rem)',
@@ -225,6 +225,7 @@ export default function Kontakt() {
               <button
                 type="submit"
                 disabled={sending}
+                className="m-center-block"
                 style={{
                   padding: '1rem 3rem',
                   backgroundColor: '#1c1917',

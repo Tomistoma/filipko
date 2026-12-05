@@ -6,12 +6,18 @@ const slides = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ src: `${CDN}/images/carousel/
 
 const INTERVAL = 8000
 const FADE_DURATION = 2000
+// Quicker fade when the visitor swipes, so the photo follows the finger without lag
+const SWIPE_FADE_DURATION = 700
+// Minimum horizontal finger travel (px) that counts as a swipe
+const SWIPE_THRESHOLD = 50
 
 export default function PhotoCarousel() {
   const [current, setCurrent] = useState(0)
   const [previous, setPrevious] = useState<number | null>(null)
   const imgRefs = useRef<(HTMLImageElement | null)[]>([])
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [fadeMs, setFadeMs] = useState(FADE_DURATION)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
 
   // Preload all slides up front so cross-fade transitions are smooth from slide 1.
   useEffect(() => {
@@ -38,6 +44,7 @@ export default function PhotoCarousel() {
   const startTimer = () => {
     if (intervalRef.current) clearInterval(intervalRef.current)
     intervalRef.current = setInterval(() => {
+      setFadeMs(FADE_DURATION)
       setCurrent((prev) => {
         setPrevious(prev)
         return (prev + 1) % slides.length
@@ -52,16 +59,43 @@ export default function PhotoCarousel() {
     }
   }, [])
 
-  const handleDotClick = (i: number) => {
+  const goTo = (i: number, fade = FADE_DURATION) => {
+    if (i === current) return
+    setFadeMs(fade)
     setPrevious(current)
     setCurrent(i)
     startTimer()
   }
 
+  const handleDotClick = (i: number) => goTo(i)
+
+  // Swipe left → next photo, swipe right → previous photo (touch screens)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0]
+    touchStart.current = { x: t.clientX, y: t.clientY }
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    // Ignore short touches and mostly-vertical movement (page scrolling)
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return
+    const step = dx < 0 ? 1 : -1
+    goTo((current + step + slides.length) % slides.length, SWIPE_FADE_DURATION)
+  }
+
   return (
     <div
       className="m-hero"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       style={{
+        // Browser keeps vertical scrolling; horizontal swipes are ours
+        touchAction: 'pan-y',
         position: 'relative',
         width: '100%',
         height: 'calc(100vh - 73px)',
@@ -84,7 +118,7 @@ export default function PhotoCarousel() {
               // Others: invisible.
               opacity: isActive || isPrev ? 1 : 0,
               zIndex: isActive ? 2 : isPrev ? 1 : 0,
-              transition: isActive ? `opacity ${FADE_DURATION}ms ease-in-out` : 'none',
+              transition: isActive ? `opacity ${fadeMs}ms ease-in-out` : 'none',
             }}
           >
             <img

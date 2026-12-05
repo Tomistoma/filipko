@@ -77,6 +77,7 @@ export default function InstagramFeed() {
             href={PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            className="m-btn"
             style={{
               display: 'inline-block',
               padding: '0.875rem 3rem',

@@ -112,9 +112,6 @@ export default function Footer() {
         <p style={{ fontSize: '0.72rem', color: '#a8a29e' }}>
           © {new Date().getFullYear()} Filip Kopáček — Truhlářstvím za štěstím. Všechna práva vyhrazena.
         </p>
-        <p style={{ fontSize: '0.72rem', color: '#a8a29e' }}>
-          U Elektry 650/2, 198 00, Praha 9
-        </p>
       </div>
 
     </footer>
