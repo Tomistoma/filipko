@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
+import { STADIA_API_KEY } from '../config'
 
 // Workshop location: U Elektry 650/2, 198 00 Praha 9 (from OpenStreetMap)
 const POSITION: [number, number] = [50.1013815, 14.5205999]
 const ZOOM = 15
 const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=U+Elektry+650%2F2%2C+198+00+Praha+9'
 
-// Stadia Maps "Alidade Smooth Dark" raster tiles ({r} = @2x on retina screens).
-// Stadia authenticates by domain: the production domain must be registered in the
-// Stadia dashboard; localhost works without it.
-const TILE_URL = 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png'
+// Stadia Maps "Alidade Smooth Dark" raster tiles ({r} = @2x on retina screens),
+// authenticated with the API key from config.ts
+const TILE_URL = `https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=${STADIA_API_KEY}`
 const ATTRIBUTION =
   '&copy; <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a> ' +
   '&copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> ' +
