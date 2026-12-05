@@ -208,3 +208,19 @@
   .ig-badge { top: 0.5rem; right: 0.5rem; }
   .ig-head { margin-bottom: 1.75rem; }
 }
+
+/* Location map (Leaflet + Stadia "Alidade Smooth Dark"): dark controls to match the tiles */
+.m-map .leaflet-container { background: #1c1917; font-family: 'Inter', system-ui, sans-serif; }
+.m-map .leaflet-control-attribution {
+  background: rgba(28, 25, 23, 0.7) !important;
+  color: #78716c;
+  font-size: 10px;
+}
+.m-map .leaflet-control-attribution a { color: #a8a29e; }
+.m-map .leaflet-bar { border: none !important; box-shadow: none !important; }
+.m-map .leaflet-bar a {
+  background: #292524;
+  color: #e7e5e4;
+  border-bottom-color: #44403c;
+}
+.m-map .leaflet-bar a:hover { background: #44403c; color: #fafaf9; }
