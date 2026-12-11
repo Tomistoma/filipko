@@ -215,9 +215,10 @@ export default function ProjektDetail() {
           <div>
             <h1
               style={{
-                fontSize: 'clamp(2rem, 4vw, 3.5rem)',
-                fontWeight: 200,
-                letterSpacing: '-0.02em',
+                fontSize: 'clamp(1.25rem, 2.5vw, 2rem)',
+                fontWeight: 400,
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
                 color: '#1c1917',
                 margin: 0,
                 lineHeight: 1.1,

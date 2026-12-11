@@ -129,7 +129,7 @@
 
   /* O nás — photo keeps its natural proportions instead of filling the column */
   .m-onas-side { display: block !important; height: auto !important; min-height: 0 !important; }
-  .m-onas-img { height: auto !important; }
+  .m-onas-img { position: static !important; height: auto !important; aspect-ratio: 4 / 5; }
 
   /* Kontakt */
   .m-sent { padding: 2rem 1.25rem !important; }
