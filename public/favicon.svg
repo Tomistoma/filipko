@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    text { fill: #000; }
+    @media (prefers-color-scheme: dark) { text { fill: #fff; } }
+  </style>
+  <text x="16" y="23" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="-0.5">FK</text>
+</svg>
