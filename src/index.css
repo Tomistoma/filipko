@@ -195,15 +195,13 @@
   color: #1c1917;
   text-decoration: none;
 }
-.ig-head > span { display: flex; flex-direction: column; gap: 0.2rem; }
 .ig-head-label {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #78716c;
 }
-.ig-head-handle { font-size: 1.125rem; font-weight: 500; }
-.ig-head:hover .ig-head-handle { text-decoration: underline; }
+.ig-head:hover .ig-head-label { text-decoration: underline; }
 @media (max-width: 767px) {
   .ig-badge { top: 0.5rem; right: 0.5rem; }
   .ig-head { margin-bottom: 1.75rem; }

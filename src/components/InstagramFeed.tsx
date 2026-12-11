@@ -41,10 +41,7 @@ export default function InstagramFeed() {
         {posts.length > 0 && (
           <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" className="ig-head">
             <IgIcon size={28} />
-            <span>
-              <span className="ig-head-label">Instagram</span>
-              <span className="ig-head-handle">@truhlarstvim_za_stestim</span>
-            </span>
+            <span className="ig-head-label">Instagram</span>
           </a>
         )}
 
