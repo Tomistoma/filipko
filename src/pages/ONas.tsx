@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { CDN } from '../config'
 import podpis from '../assets/podpis.png'
 
@@ -18,6 +18,9 @@ const narrow: CSSProperties = { maxWidth: '40rem', margin: '0 auto', padding: '0
 const column: CSSProperties = { display: 'flex', flexDirection: 'column', gap: '1.5rem' }
 
 export default function ONas() {
+  // Section 2 layout: stacked (one under the other) or side by side (the previous version)
+  const [stacked, setStacked] = useState(true)
+
   return (
     <div className="m-pb" style={{ paddingBottom: '5rem' }}>
 
@@ -65,19 +68,56 @@ export default function ONas() {
         </div>
       </section>
 
-      {/* 2 — The workshop today and what I believe, side by side, closed by a thin line */}
+      {/* 2 — The workshop today and what I believe, stacked or side by side (toggle), closed by a thin line */}
       <section style={{ borderTop: '1px solid #e7e5e4', borderBottom: '1px solid #e7e5e4' }}>
         <div
           className="m-stack m-page"
           style={{
+            position: 'relative',
             maxWidth: '1280px',
             margin: '0 auto',
             padding: '5rem 2rem',
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '6rem',
+            gridTemplateColumns: stacked ? '1fr' : '1fr 1fr',
+            gap: stacked ? '4rem' : '6rem',
           }}
         >
+          <button
+            type="button"
+            onClick={() => setStacked((s) => !s)}
+            title={stacked ? 'Zobrazit vedle sebe' : 'Zobrazit pod sebou'}
+            aria-label={stacked ? 'Zobrazit vedle sebe' : 'Zobrazit pod sebou'}
+            style={{
+              position: 'absolute',
+              top: '1.25rem',
+              right: '1.25rem',
+              width: '22px',
+              height: '22px',
+              padding: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'none',
+              border: '1px solid #d6d3d1',
+              color: '#a8a29e',
+              cursor: 'pointer',
+            }}
+          >
+            {/* Icon shows the layout you switch to */}
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+              {stacked ? (
+                <>
+                  <rect x="0" y="0" width="4" height="10" />
+                  <rect x="6" y="0" width="4" height="10" />
+                </>
+              ) : (
+                <>
+                  <rect x="0" y="0" width="10" height="4" />
+                  <rect x="0" y="6" width="10" height="4" />
+                </>
+              )}
+            </svg>
+          </button>
           <div>
             <p style={eyebrow}>Dnes</p>
             <div style={column}>
